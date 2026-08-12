@@ -103,9 +103,37 @@
     padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:44px;
     font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
   .tag em{font-style:normal;color:var(--accent)}
-  h2{font-size:clamp(26px,4.2vw,54px);font-weight:600;letter-spacing:-.032em;line-height:1.06;max-width:19ch;
+  h2{font-size:clamp(26px,4.2vw,54px);font-weight:600;letter-spacing:-.032em;line-height:1.06;
     font-variation-settings:'wdth' 96,'opsz' 60}
-  .lede{margin-top:22px;max-width:58ch;font-size:clamp(15px,1.3vw,17px);line-height:1.68;color:var(--ink-2)}
+  .lede{font-size:clamp(15px,1.3vw,17px);line-height:1.68;color:var(--ink-2)}
+
+  /* ── editorial grid: sections place onto 12 columns instead of stacking flush left ── */
+  .sec{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(16px,2.2vw,32px) clamp(14px,1.8vw,28px)}
+  .sec>*{grid-column:1/-1}                 /* default: full bleed of the gutter */
+  .c-head{grid-column:1/7}
+  .c-side{grid-column:8/13;align-self:end}
+  .c-mid {grid-column:3/11}
+  .r-head{grid-column:6/13;text-align:right;justify-self:end}
+  .r-side{grid-column:1/6;align-self:end}
+  .push  {margin-top:clamp(18px,3vw,44px)}
+
+  /* stat band — centred, breaks the left rhythm between sections */
+  .band{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);
+    border-block:1px solid var(--rule);margin:clamp(56px,8vw,110px) 0 0}
+  .band>div{background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(6px);
+    padding:clamp(26px,4vw,46px) 20px;text-align:center}
+  .band .figure{font-size:clamp(34px,5.6vw,74px);font-weight:600;letter-spacing:-.045em;line-height:1;
+    font-variation-settings:'wdth' 94,'opsz' 72}
+  .band .figure em{font-style:normal;color:var(--accent)}
+  .band .label{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-3);line-height:1.7}
+
+  /* escape the section gutter entirely */
+  .bleed{margin-inline:calc(var(--gut) * -1)}
+  .centre{text-align:center}
+  .centre .tag{text-align:left}
+  .centre .big-link{justify-self:center}
+  .centre dl.reach{text-align:left}
 
   /* per-word mask reveal on headings */
   .w{display:inline-block;overflow:hidden;vertical-align:bottom}
@@ -195,6 +223,11 @@
   @media (max-width:900px){
     .hero-foot{grid-template-columns:1fr;gap:26px}
     nav .links{gap:16px}
+    /* the 12-col placements collapse to a single column below this */
+    .c-head,.c-side,.c-mid,.r-head,.r-side{grid-column:1/-1;text-align:left;justify-self:start}
+    .band{grid-template-columns:1fr}
+    .centre{text-align:left}
+    .centre .big-link{justify-self:start}
   }
   @media (max-width:680px){
     nav .links{display:none}
@@ -246,14 +279,14 @@
     <div class="cue"><span><b>Scroll</b> to disperse the field</span><span>Move the cursor through it</span></div>
   </header>
 
-  <section id="about">
+  <section id="about" class="sec">
     <div class="tag"><span>01 — About</span><em>//</em></div>
-    <h2 data-words>Infrastructure is a product. It deserves the same craft.</h2>
-    <p class="lede">I work across the full platform stack — cloud infrastructure, DevOps, SRE and
+    <h2 class="c-head" data-words>Infrastructure is a product. It deserves the same craft.</h2>
+    <p class="lede c-side">I work across the full platform stack — cloud infrastructure, DevOps, SRE and
       platform engineering — at TBX, formerly TransBnk Solutions Private Limited. I like the problems
       that sit at the intersection of infrastructure, reliability and cost, and I like solving them
       with automation rather than heroics.</p>
-    <div class="track">
+    <div class="track push">
       <span>Cloud Intern</span><i>→</i><span>Trainee Cloud Engineer</span><i>→</i>
       <b>Platform Engineer</b><i>·</i><span>in under a year</span>
     </div>
@@ -265,9 +298,11 @@
     </div>
   </section>
 
-  <section id="work">
+  <section id="work" class="sec">
     <div class="tag"><span>02 — Selected work</span><em>//</em></div>
-    <h2 data-words>Things I built and still own.</h2>
+    <h2 class="c-head" data-words>Things I built and still own.</h2>
+    <p class="lede c-side">Not side projects — production systems I designed, shipped and still
+      carry the pager for.</p>
     <div class="work">
       <div class="row reveal">
         <span class="idx">001</span>
@@ -298,12 +333,19 @@
         <span class="yr">Security</span>
       </div>
     </div>
+
+    <div class="band reveal">
+      <div><div class="figure"><em>6</em></div><div class="label">EKS clusters<br>prod · non-prod · DR</div></div>
+      <div><div class="figure">~<em>6</em> min</div><div class="label">production cutover<br>cross-region DR drill</div></div>
+      <div><div class="figure">&lt;<em>1</em> yr</div><div class="label">intern → platform engineer<br>at TBX</div></div>
+    </div>
   </section>
 
-  <section id="stack">
+  <section id="stack" class="sec">
     <div class="tag"><span>03 — Stack</span><em>//</em></div>
-    <h2 data-words>Tools I reach for without thinking.</h2>
-    <div class="marquee" data-marquee>
+    <h2 class="r-head" data-words>Tools I reach for without thinking.</h2>
+    <p class="lede r-side">Everything below runs in production today, not on a certificate.</p>
+    <div class="marquee bleed" data-marquee>
       <div class="mtrack">
         <span class="chip">AWS</span><span class="chip">Amazon EKS</span><span class="chip">Terraform</span>
         <span class="chip">ArgoCD</span><span class="chip">GitOps</span><span class="chip">Jenkins</span>
@@ -311,7 +353,7 @@
         <span class="chip">Kubernetes</span><span class="chip">Linux</span>
       </div>
     </div>
-    <div class="marquee rev" data-marquee>
+    <div class="marquee rev bleed" data-marquee>
       <div class="mtrack">
         <span class="chip">IAM &amp; SSO</span><span class="chip">AWS WAF</span><span class="chip">CUR / Athena</span>
         <span class="chip">Amazon Bedrock</span><span class="chip">Python</span><span class="chip">React</span>
@@ -321,10 +363,10 @@
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="sec centre">
     <div class="tag"><span>04 — Contact</span><em>//</em></div>
-    <h2 data-words>Open to conversations about platform engineering, SRE and FinOps.</h2>
-    <a class="big-link" href="mailto:mayuravatare0910@gmail.com" data-mag>mayuravatare0910@gmail.com</a>
+    <h2 class="c-mid" data-words>Open to conversations about platform engineering, SRE and FinOps.</h2>
+    <a class="big-link push" href="mailto:mayuravatare0910@gmail.com" data-mag>mayuravatare0910@gmail.com</a>
     <dl class="reach">
       <div><dt>Phone</dt><dd><a href="tel:+919673259214" data-mag>+91 96732 59214</a></dd></div>
       <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mayur-avatare" data-mag>linkedin.com/in/mayur-avatare</a></dd></div>
